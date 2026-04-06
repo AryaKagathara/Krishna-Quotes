@@ -111,6 +111,7 @@ h1 {
     .container {
         flex-direction: column;
         /* Content top, Image bottom */
+        margin-top: 100px;
         align-items: center;
         text-align: center;
         height: auto;
@@ -132,6 +133,7 @@ h1 {
         width: 100%;
         justify-content: center;
         align-self: flex-end;
+        order: 2;
     }
 
     .image-section img {
