@@ -94,6 +94,14 @@ h1 {
     opacity: 1;
 }
 
+.refresh-link {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-top: 1rem;
+    cursor: pointer;
+    transition: transform 1.2s ease-out;
+}
+
 /* Responsive adjustments */
 @media (max-width: 968px) {
     body {
