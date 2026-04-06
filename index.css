@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Gotu&display=swap');
+
+:root {
+    --bg-color: #f1e5d3;
+    /* Adjusted to match design cream precisely */
+    --text-primary: #5a3a22;
+    --text-secondary: #4a3728;
+    --font-family: 'Gotu', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-family), serif;
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    overflow: hidden;
+    /* Prevent scrolling if possible for this experience */
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    /* Desktop: Content on right, Image on bottom left */
+    flex-direction: row-reverse;
+    align-items: center;
+    /* Vertically center content by default */
+    padding: 0 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+
+.container.loaded {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.image-section {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    align-self: flex-end;
+    /* Sit at the very bottom */
+}
+
+.image-section img {
+    width: auto;
+    object-fit: contain;
+    /* Smooth entrance for image */
+    transition: transform 1.2s ease-out;
+    filter: drop-shadow(0 0 15px rgba(90, 58, 34, 0.1));
+}
+
+.content-section {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 100px;
+    /* Offset to feel more centered relative to the whole view */
+    text-align: left;
+}
+
+h1 {
+    font-size: 3.0rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.quote-container {
+    max-width: 550px;
+}
+
+.quote-text {
+    font-size: 1.4rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    font-style: normal;
+    opacity: 0;
+    transition: opacity 0.8s ease-in;
+}
+
+.quote-text.visible {
+    opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 968px) {
+    body {
+        overflow-y: auto;
+    }
+
+    .container {
+        flex-direction: column;
+        /* Content top, Image bottom */
+        align-items: center;
+        text-align: center;
+        padding: 40px 20px 0;
+        height: auto;
+        min-height: 100vh;
+        gap: 20px;
+    }
+
+    .content-section {
+        flex: none;
+        padding-bottom: 20px;
+        order: 1;
+        text-align: center;
+        /* Content at top */
+    }
+
+    .image-section {
+        flex: none;
+        /* Image at bottom */
+        width: 100%;
+        justify-content: center;
+        align-self: flex-end;
+    }
+
+    .image-section img {
+        height: auto;
+        width: 100%;
+        max-width: 450px;
+        margin-top: 0;
+    }
+
+    .quote-text {
+        font-size: 1.6rem;
+    }
+}
